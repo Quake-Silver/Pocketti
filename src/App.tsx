@@ -4,7 +4,8 @@ import Documentation from "./components/Documentation";
 import FAQ from "./components/FAQ";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
-import InfoChat from "./components/InfoChat";
+// Quote section hidden for now; restore by uncommenting this import and <InfoChat /> below
+// import InfoChat from "./components/InfoChat";
 import MoreReason from "./components/MoreReason";
 import Navbar from "./components/Navbar";
 import Reason from "./components/Reason";
@@ -15,7 +16,7 @@ function App() {
     <MotionConfig reducedMotion="user">
       <Navbar />
       <Hero />
-      <InfoChat />
+      {/* <InfoChat /> */}
       <Reason />
       <MoreReason />
       <Documentation />
