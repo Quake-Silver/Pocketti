@@ -1,8 +1,10 @@
 import { motion, useAnimation, useInView } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { Check } from "lucide-react";
 
 const Pvariants = {
-  hidden: { opacity: 0, y: 75 },
+  hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -35,9 +37,9 @@ const Reason = () => {
                 initial="hidden"
                 animate={mainControls}
                 transition={{
-                  delay: 0.8,
-                  duration: 0.9,
-                  easing: [0.17, 0.55, 0.55, 1],
+                  delay: 0.0,
+                  duration: 0.6,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 className="flexCenter gap-1"
               >
@@ -51,9 +53,9 @@ const Reason = () => {
                 initial="hidden"
                 animate={mainControls}
                 transition={{
-                  duration: 0.9,
-                  easing: [0.17, 0.55, 0.55, 1],
-                  delay: 0.8,
+                  duration: 0.6,
+                  ease: [0.16, 1, 0.3, 1],
+                  delay: 0.08,
                 }}
                 className=" text-3xl md:text-[40px] font-medium md:leading-[48px] md:tracking-[-1%] text-black"
               >
@@ -65,9 +67,9 @@ const Reason = () => {
                 animate={mainControls}
                 // whileInView={{ x: 75 }}
                 transition={{
-                  duration: 0.9,
-                  easing: [0.17, 0.55, 0.55, 1],
-                  delay: 0.8,
+                  duration: 0.6,
+                  ease: [0.16, 1, 0.3, 1],
+                  delay: 0.16,
                 }}
                 className="text-base font-normal tracking-[-1%] text-grey"
               >
@@ -123,11 +125,7 @@ const Reason = () => {
                       <p className="text-[14px] truncate min-w-0 leading-[18px] max-w-[265px] tracking-[-1%] text-[#000000]">
                         pay.pocketti.com/tolu-adeyemi
                       </p>
-                      <img
-                        src="icons/copy_icon.svg"
-                        alt=""
-                        className="cursor-pointer"
-                      />
+                      <CopyButton value="https://pay.pocketti.com/tolu-adeyemi" />
                     </div>
                   </div>
                   <div className="flexCenter flex-col">
@@ -173,3 +171,54 @@ const Reason = () => {
 };
 
 export default Reason;
+
+const CopyButton = ({ value }: { value: string }) => {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      /* clipboard blocked: still show feedback so the demo reads correctly */
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={copied ? "Link copied" : "Copy payment link"}
+      className="relative shrink-0 w-5 h-5 flexCenter rounded transition-transform duration-150 ease-out hover:scale-110 active:scale-90"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {copied ? (
+          <motion.span
+            key="done"
+            initial={{ scale: 0.5, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.5, opacity: 0 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="text-[#00B86B]"
+          >
+            <Check size={18} strokeWidth={2.5} />
+          </motion.span>
+        ) : (
+          <motion.img
+            key="copy"
+            src="icons/copy_icon.svg"
+            alt=""
+            initial={{ scale: 0.5, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.5, opacity: 0 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+          />
+        )}
+      </AnimatePresence>
+      <span role="status" className="sr-only">
+        {copied ? "Copied" : ""}
+      </span>
+    </button>
+  );
+};

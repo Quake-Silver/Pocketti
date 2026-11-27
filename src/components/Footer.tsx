@@ -26,20 +26,20 @@ const Footer = () => {
           <div className="flex items-start gap-4 flex-col md:flex-row md:items-center md:justify-between w-full lg:w-auto lg:justify-end lg:gap-[120px]">
             <ul className="flex flex-wrap items-center gap-4 lg:gap-8">
               <li className="font-aeonik font-medium text-base text-[#5e6c84]">
-                <a href="#documentation">Documentation</a>
+                <a href="#documentation" className="transition-colors duration-150 hover:text-primary">Documentation</a>
               </li>
               <li className="font-aeonik font-medium text-base text-[#5e6c84]">
-                <a href="#features">Features</a>
+                <a href="#features" className="transition-colors duration-150 hover:text-primary">Features</a>
               </li>
               <li className="font-aeonik font-medium text-base text-[#5e6c84]">
-                <a href="#faq">Support</a>
+                <a href="#faq" className="transition-colors duration-150 hover:text-primary">Support</a>
               </li>
             </ul>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {socials.map((social, index) => (
                 <div key={index} className="flexCenter gap-1">
                   <img src="icons/star.svg" alt={social.name} />
-                  <a href={social.link} className="para text-grey">
+                  <a href={social.link} className="para text-grey transition-colors duration-150 hover:text-primary">
                     {social.name}
                   </a>
                 </div>
@@ -55,11 +55,11 @@ const Footer = () => {
             </p>
           </div>
           <div className="flexStart gap-8">
-            <div className="bg-primary px-2 md:px-4 py-[6px] md:py-3 rounded-[8px] flexCenter gap-2">
+            <div className="btn-primary cursor-pointer px-2 md:px-4 py-[6px] md:py-3 rounded-[8px] flexCenter gap-2">
               <img src="icons/android-fill.svg" alt="" />
               <p className="para text-white">Android</p>
             </div>
-            <div className="bg-primary px-2 md:px-4 py-[6px] md:py-3 rounded-[8px] flexCenter gap-2">
+            <div className="btn-primary cursor-pointer px-2 md:px-4 py-[6px] md:py-3 rounded-[8px] flexCenter gap-2">
               <img src="icons/round-apple.svg" alt="" />
               <p className="para text-white">iOS</p>
             </div>

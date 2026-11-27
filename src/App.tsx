@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import Action from "./components/Action";
 import Documentation from "./components/Documentation";
 import FAQ from "./components/FAQ";
@@ -11,7 +12,7 @@ import Testimonials from "./components/Testimonials";
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <Hero />
       <InfoChat />
@@ -25,7 +26,7 @@ function App() {
         <hr className="border-[#EDEDED]" />
       </div>
       <Footer />
-    </>
+    </MotionConfig>
   );
 }
 

@@ -51,7 +51,9 @@ const Navbar = () => {
               key={link.label}
               className="font-aeonik font-medium text-base text-grey"
             >
-              <a href={link.href}>{link.label}</a>
+              <a href={link.href} className="link-underline">
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>
@@ -101,7 +103,7 @@ const Navbar = () => {
             <a
               href="#download"
               onClick={() => setOpen(false)}
-              className="mt-5 block w-full text-center px-6 py-3 rounded-[32px] bg-primary text-white text-base"
+              className="btn-primary mt-5 block w-full text-center px-6 py-3 rounded-[32px] text-base"
             >
               Download App
             </a>

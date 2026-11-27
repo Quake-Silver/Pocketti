@@ -3,7 +3,7 @@ import { MarqueeDemo } from "./MarqueeDemo";
 import { useEffect, useRef } from "react";
 
 const Pvariants = {
-  hidden: { opacity: 0, y: 75 },
+  hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -32,9 +32,9 @@ const Testimonials = () => {
           initial="hidden"
           animate={mainControls}
           transition={{
-            delay: 0.8,
-            duration: 0.9,
-            easing: [0.17, 0.55, 0.55, 1],
+            delay: 0.0,
+            duration: 0.6,
+            ease: [0.16, 1, 0.3, 1],
           }}
           className="flexCenter gap-1"
         >
@@ -46,9 +46,9 @@ const Testimonials = () => {
           initial="hidden"
           animate={mainControls}
           transition={{
-            delay: 0.8,
-            duration: 0.9,
-            easing: [0.17, 0.55, 0.55, 1],
+            delay: 0.08,
+            duration: 0.6,
+            ease: [0.16, 1, 0.3, 1],
           }}
           className="max-w-[505px] text-3xl lg:text-[40px] font-medium lg:leading-[48px] lg:tracking-[-1%] text-black"
         >

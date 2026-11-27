@@ -2,7 +2,7 @@ import { motion, useAnimation, useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
 
 const Pvariants = {
-  hidden: { opacity: 0, y: 75 },
+  hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -56,9 +56,9 @@ const MoreReason = () => {
               initial="hidden"
               animate={mainControls}
               transition={{
-                delay: 0.8,
-                duration: 0.9,
-                easing: [0.17, 0.55, 0.55, 1],
+                delay: 0.0,
+                duration: 0.6,
+                ease: [0.16, 1, 0.3, 1],
               }}
               className="flexCenter"
             >
@@ -72,9 +72,9 @@ const MoreReason = () => {
               initial="hidden"
               animate={mainControls}
               transition={{
-                delay: 0.8,
-                duration: 0.9,
-                easing: [0.17, 0.55, 0.55, 1],
+                delay: 0.08,
+                duration: 0.6,
+                ease: [0.16, 1, 0.3, 1],
               }}
               className="w-full md:max-w-[505px] text-3xl md:text-[40px] font-medium md:leading-[48px] md:tracking-[-1%] text-black"
             >
@@ -82,23 +82,33 @@ const MoreReason = () => {
               ease.
             </motion.h2>
           </div>
-          <div className="w-full h-[380px] md:h-[470px] md:rounded-2xl lg:h-[570px] rounded bg-moreImg bg-center bg-cover relative lg:rounded-[32px]">
-            <div className="absolute px-4 py-2 gap-1 w-fit bottom-5 left-2 flexCenter">
-              <img src="icons/icon-park-solid_play.svg" alt="" />
+          <div className="group cursor-pointer w-full h-[380px] md:h-[470px] md:rounded-2xl lg:h-[570px] rounded relative overflow-hidden lg:rounded-[32px] isolate">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-moreImg bg-center bg-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            ></div>
+            <div className="absolute px-4 py-2 gap-2 w-fit bottom-5 left-2 flexCenter">
+              <span className="relative flexCenter shrink-0">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-white/40 animate-[ping_2.4s_cubic-bezier(0,0,0.2,1)_infinite]"
+                ></span>
+                <img
+                  src="icons/icon-park-solid_play.svg"
+                  alt=""
+                  className="relative transition-transform duration-200 ease-out group-hover:scale-110"
+                />
+              </span>
               <p className="text-base font-medium leading-[19.2px] text-white">
                 Play this video
                 <span className="block">To see why we built Pocketti</span>
               </p>
             </div>
-            <div className="absolute bg-[#FFFFFF33] px-4 py-2 gap-1 w-fit rounded-[32px] border border-white top-6 right-5 flexCenter">
-              <img src="icons/ion_play.svg" alt="" />
-              <p className="para18 text-white">Play video</p>
-            </div>
           </div>
         </div>
         <div className="flex flex-col gap-10">
-          {moreInfo.map(({ title, icon, text }) => (
-            <MoreItem key={title} title={title} icon={icon} text={text} />
+          {moreInfo.map(({ title, icon, text }, i) => (
+            <MoreItem key={title} title={title} icon={icon} text={text} index={i} />
           ))}
         </div>
       </div>
@@ -112,20 +122,35 @@ const MoreItem = ({
   title,
   icon,
   text,
+  index,
 }: {
   text: string;
   icon: string;
   title: string;
+  index: number;
 }) => {
+  const ease = [0.16, 1, 0.3, 1] as const;
   return (
-    <div className="flexStart flex-col gap-4">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease }}
+      className="group flexStart flex-col gap-4"
+    >
       <img
         src={icon}
         alt=""
-        className="p-2 bg-[#FCE6DD] ml-[10px] rounded-[8px]"
+        className="p-2 bg-[#FCE6DD] ml-[10px] rounded-[8px] transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]"
       />
       <div className="flex gap-2">
-        <span className="w-[2px] h-[30px] rounded bg-primary"></span>
+        <motion.span
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.4, delay: index * 0.1 + 0.2, ease }}
+          className="w-[2px] h-[30px] rounded bg-primary origin-top"
+        ></motion.span>
         <h2 className="text-[20px] font-normal leading-[30px] tracking-[-1%] text-black">
           {title}
         </h2>
@@ -133,6 +158,6 @@ const MoreItem = ({
       <p className="para font-normal text-grey ml-[10px] max-w-[390px]">
         {text}
       </p>
-    </div>
+    </motion.div>
   );
 };

@@ -16,7 +16,7 @@ const Action = () => {
             </div>
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-2 w-full lg:w-[603px] sm:p-2 sm:pl-0 sm:rounded-[72px] sm:bg-[#B1826F]"
+              className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-2 w-full lg:w-[603px] sm:p-2 sm:pl-0 sm:rounded-[72px] sm:bg-[#B1826F] transition-shadow duration-200 sm:focus-within:ring-2 sm:focus-within:ring-white/50"
             >
               <label htmlFor="cta-phone" className="sr-only">
                 Phone number
@@ -27,11 +27,11 @@ const Action = () => {
                 inputMode="tel"
                 autoComplete="tel"
                 placeholder="Enter phone number"
-                className="min-w-0 flex-1 px-5 py-4 sm:px-6 md:py-5 rounded-[72px] w-full bg-[#B1826F] text-white placeholder:text-white/80 focus:outline-none focus:ring-2 focus:ring-white/60 sm:focus:ring-0 text-base font-medium leading-6 tracking-[-2%]"
+                className="min-w-0 flex-1 px-5 py-4 sm:px-6 md:py-5 rounded-[72px] w-full bg-[#B1826F] text-white placeholder:text-white/80 focus:outline-none transition-shadow duration-150 focus:ring-2 focus:ring-white/60 sm:focus:ring-0 text-base font-medium leading-6 tracking-[-2%]"
               />
               <button
                 type="submit"
-                className="shrink-0 whitespace-nowrap px-6 py-3 md:py-4 rounded-[32px] bg-primary text-white text-base"
+                className="btn-primary shrink-0 whitespace-nowrap px-6 py-3 md:py-4 rounded-[32px] text-base"
               >
                 Send download link
               </button>
@@ -42,10 +42,10 @@ const Action = () => {
               Get Pocketti
             </h2>
             <div className="flexCenter gap-4 md:gap-8">
-              <div className="p-[5px] md:p-[10px] rounded-[10px] cursor-pointer bg-[#FFAA85] flexCenter" title="Open Pocketti">
+              <div className="p-[5px] md:p-[10px] rounded-[10px] cursor-pointer bg-[#FFAA85] flexCenter transition-transform duration-150 ease-out hover:-translate-y-0.5 hover:scale-105 active:scale-95" title="Open Pocketti">
                 <img src="icons/wallet.svg" alt="Open Pocketti" />
               </div>
-              <div className="p-[5px] md:p-[10px] rounded-[10px] cursor-pointer bg-[#FFAA85] flexCenter">
+              <div className="p-[5px] md:p-[10px] rounded-[10px] cursor-pointer bg-[#FFAA85] flexCenter transition-transform duration-150 ease-out hover:-translate-y-0.5 hover:scale-105 active:scale-95">
                 <img src="icons/action-qr-code.svg" alt="Scan QR code to download" />
               </div>
 

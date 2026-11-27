@@ -18,7 +18,7 @@ const faqs = [
 ];
 
 const Pvariants = {
-  hidden: { opacity: 0, y: 75 },
+  hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -45,9 +45,9 @@ const FAQ = () => {
             initial="hidden"
             animate={mainControls}
             transition={{
-              delay: 0.8,
-              duration: 0.9,
-              easing: [0.17, 0.55, 0.55, 1],
+              delay: 0.0,
+              duration: 0.6,
+              ease: [0.16, 1, 0.3, 1],
             }}
             className="flexCenter gap-1"
           >
@@ -61,9 +61,9 @@ const FAQ = () => {
             initial="hidden"
             animate={mainControls}
             transition={{
-              delay: 0.8,
-              duration: 0.9,
-              easing: [0.17, 0.55, 0.55, 1],
+              delay: 0.08,
+              duration: 0.6,
+              ease: [0.16, 1, 0.3, 1],
             }}
             className="max-w-[505px] text-3xl md:text-[40px] font-medium md:leading-[48px] md:tracking-[-1%] text-black"
           >
@@ -71,9 +71,15 @@ const FAQ = () => {
           </motion.h2>
         </div>
         <div className="bg-[#FAFAFA] border border-[#F2F2F2] rounded-2xl md:rounded-[32px] p-4 sm:p-6 md:p-10 flex flex-col gap-6 md:gap-8">
-          {faqs.map(({ q, a }) => (
+          {faqs.map(({ q, a }, i) => (
             <div key={q} className="flex flex-col gap-4">
-              <div className="flex items-start gap-3 max-w-[95%] sm:max-w-[85%] md:max-w-[60%]">
+              <motion.div
+                initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.8 }}
+                transition={{ duration: 0.35, delay: i * 0.15, ease: "easeOut" }}
+                className="flex items-start gap-3 max-w-[95%] sm:max-w-[85%] md:max-w-[60%] origin-bottom-left"
+              >
                 <img src="icons/userchat_1.svg" alt="" className="w-8 h-8 shrink-0" />
                 <div className="flex flex-col gap-1">
                   <h3 className="bg-white border border-[#EDEDED] rounded-lg rounded-tl-none px-3 py-2 md:px-4 md:py-3 text-sm md:text-base font-medium text-grey1">
@@ -83,8 +89,14 @@ const FAQ = () => {
                     <CheckCheck size={14} aria-hidden="true" /> Question
                   </span>
                 </div>
-              </div>
-              <div className="flex items-start justify-end gap-3 ml-auto max-w-[95%] sm:max-w-[85%] md:max-w-[65%]">
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.8 }}
+                transition={{ duration: 0.35, delay: i * 0.15 + 0.35, ease: "easeOut" }}
+                className="flex items-start justify-end gap-3 ml-auto max-w-[95%] sm:max-w-[85%] md:max-w-[65%] origin-bottom-right"
+              >
                 <div className="flex flex-col items-end gap-1">
                   <p className="bg-white border border-[#EDEDED] rounded-lg rounded-tr-none px-3 py-2 md:px-4 md:py-3 text-sm md:text-base text-grey">
                     {a}
@@ -94,7 +106,7 @@ const FAQ = () => {
                   </span>
                 </div>
                 <img src="icons/pocket_1.svg" alt="" className="w-8 h-8 shrink-0" />
-              </div>
+              </motion.div>
             </div>
           ))}
         </div>

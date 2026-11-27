@@ -36,8 +36,8 @@ const Hero = () => {
                   </span>
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <img src="icons/play-store.svg" alt="Get it on Google Play" />
-                  <img src="icons/apple-store.svg" alt="Download on the App Store" />
+                  <img src="icons/play-store.svg" alt="Get it on Google Play" className="cursor-pointer transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]" />
+                  <img src="icons/apple-store.svg" alt="Download on the App Store" className="cursor-pointer transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]" />
                 </div>
               </div>
             </div>
@@ -51,8 +51,8 @@ const Hero = () => {
               className="lg:px-4 lg:pb-6 rounded"
             />
           </div>
-          <Alert name="slime" className="bottom-16 -right-10" />
-          <Alert name="jade" className="top-36 -left-40" />
+          <Alert name="slime" className="bottom-16 -right-10" floatDelay={0} />
+          <Alert name="jade" className="top-36 -left-40" floatDelay={1.2} />
         </div>
       </div>
     </section>
@@ -64,25 +64,17 @@ export default Hero;
 const alertVariant = {
   hidden: {
     opacity: 0,
-    scale: 0,
+    scale: 0.8,
+    y: 8,
   },
   visible: {
     scale: 1,
     opacity: 1,
+    y: 0,
     transition: {
-      delay: 2.5,
-      duration: 1,
-      ease: "easeInOut",
-    },
-  },
-  animateOne: {
-    y: [0, 30],
-    transition: {
-      y: {
-        yoyo: Infinity,
-        duration: 0.25,
-        ease: "easeInOut",
-      },
+      delay: 2,
+      duration: 0.5,
+      ease: [0.34, 1.56, 0.64, 1],
     },
   },
 };
@@ -90,26 +82,38 @@ const alertVariant = {
 interface AlertProps {
   name: string;
   className: string;
+  floatDelay: number;
 }
 
-const Alert = ({ name, className }: AlertProps) => {
+const Alert = ({ name, className, floatDelay }: AlertProps) => {
   return (
     <motion.div
       variants={alertVariant}
       initial="hidden"
       animate="visible"
-      // animate="animateOne"
-      className={`xl:flexCenter gap-2 absolute ${className} hidden py-2 px-4 bg-white border cursor-pointer border-[#DDDDDDDD] rounded-[8px]`}
+      className={`xl:block absolute ${className} hidden`}
     >
-      <img src="icons/check-circle.svg" alt="" />
-      <div className="flexStart flex-col w-[150px]">
-        <p className="text-grey1 text-[15px] font-medium leading-[22.5px] tracking-[-2%]">
-          Money received
-        </p>
-        <p className="text-grey text-[13px] font-medium leading-[19.5px] tracking-[-2%]">
-          <span className="text-[#00E484]">@{name}</span> sent you $1000
-        </p>
-      </div>
+      {/* Slow idle float so the toasts feel live without pulling focus */}
+      <motion.div
+        animate={{ y: [0, -6, 0] }}
+        transition={{
+          duration: 4,
+          ease: "easeInOut",
+          repeat: Infinity,
+          delay: 2.5 + floatDelay,
+        }}
+        className="flex items-center gap-2 py-2 px-4 bg-white border border-[#DDDDDDDD] rounded-[8px] shadow-[0_8px_24px_-12px_rgba(48,26,17,0.2)]"
+      >
+        <img src="icons/check-circle.svg" alt="" />
+        <div className="flexStart flex-col w-[150px]">
+          <p className="text-grey1 text-[15px] font-medium leading-[22.5px] tracking-[-2%]">
+            Money received
+          </p>
+          <p className="text-grey text-[13px] font-medium leading-[19.5px] tracking-[-2%]">
+            <span className="text-[#00E484]">@{name}</span> sent you $1000
+          </p>
+        </div>
+      </motion.div>
     </motion.div>
   );
 };

@@ -83,7 +83,7 @@ const ReviewCard = ({
     <figure
       className={cn(
         "relative max-w-[389px] flexStart flex-col gap-[14px] cursor-pointer overflow-hidden rounded-[8px] border p-4",
-        "border-[#E8E8E8] bg-white hover:bg-gray-50",
+        "border-[#E8E8E8] bg-white transition-[border-color,box-shadow,transform] duration-200 ease-out hover:border-[#F3C9B6] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-16px_rgba(48,26,17,0.25)]",
         "dark:border-gray-50 dark:bg-gray-50 dark:hover:bg-gray-50"
       )}
     >
