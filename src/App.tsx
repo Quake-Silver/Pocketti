@@ -21,7 +21,9 @@ function App() {
       <Testimonials />
       <FAQ />
       <Action />
-      <span className="block m-auto border border-[#EDEDED] w-full lg:w-[1000px]"></span>
+      <div className="wrap px-5 lg:px-14 xl:px-[100px]">
+        <hr className="border-[#EDEDED]" />
+      </div>
       <Footer />
     </>
   );

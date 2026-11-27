@@ -45,8 +45,8 @@ const MoreReason = () => {
 
   return (
     <section className=" bg-moreRbgLine bg-cover bg-center">
-      <div className="py-20 px-5 md:py-[100px] lg:px-14 xl:px-[100px] flex flex-col lg:flex-row gap-8 xl:gap-[125px] ">
-        <div className="flexStart gap-20 flex-col">
+      <div className="wrap py-20 px-5 md:py-[100px] lg:px-14 xl:px-[100px] flex flex-col lg:flex-row lg:justify-between gap-8 xl:gap-[125px]">
+        <div className="flexStart gap-10 lg:gap-20 flex-col lg:flex-1 lg:max-w-[610px]">
           <div
             ref={ref}
             className="flexStart relative overflow-hidden gap-4 flex-col"
@@ -82,7 +82,7 @@ const MoreReason = () => {
               ease.
             </motion.h2>
           </div>
-          <div className="w-full lg:w-[610px] h-[380px] md:h-[470px] md:rounded-2xl lg:h-[570px] rounded bg-moreImg bg-center bg-cover relative lg:rounded-[32px]">
+          <div className="w-full h-[380px] md:h-[470px] md:rounded-2xl lg:h-[570px] rounded bg-moreImg bg-center bg-cover relative lg:rounded-[32px]">
             <div className="absolute px-4 py-2 gap-1 w-fit bottom-5 left-2 flexCenter">
               <img src="icons/icon-park-solid_play.svg" alt="" />
               <p className="text-base font-medium leading-[19.2px] text-white">

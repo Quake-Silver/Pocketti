@@ -37,7 +37,7 @@ const FAQ = () => {
   }, [isInView, mainControls]);
 
   return (
-    <section id="faq" className="px-5 xl:px-[100px] lg:px-14 py-16 lg:py-[100px]">
+    <section id="faq" className="wrap px-5 xl:px-[100px] lg:px-14 py-16 lg:py-[100px]">
       <div ref={ref} className="flex flex-col gap-10 md:gap-20">
         <div className="flexStart relative overflow-hidden gap-2 flex-col">
           <motion.div

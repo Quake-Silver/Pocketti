@@ -25,7 +25,7 @@ const Testimonials = () => {
     <section className="bg-[#fafafa]">
       <div
         ref={ref}
-        className="flexStart gap-2 relative overflow-hidden flex-col pt-[70px] pb-[33px] lg:px-14 px-5 xl:px-[100px]"
+        className="wrap flexStart gap-2 relative overflow-hidden flex-col pt-16 lg:pt-[100px] pb-6 lg:px-14 px-5 xl:px-[100px]"
       >
         <motion.div
           variants={Pvariants}
@@ -55,7 +55,7 @@ const Testimonials = () => {
           Words on the street says we are the best out there
         </motion.h2>
       </div>
-      <div className="bg-reasonbgLine bg-center bg-cover pt-[99px] pb-[67px]">
+      <div className="bg-reasonbgLine bg-center bg-cover pt-6 pb-16 lg:pb-[100px]">
         <MarqueeDemo />
       </div>
     </section>

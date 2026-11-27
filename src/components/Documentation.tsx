@@ -22,7 +22,7 @@ const Documentation = () => {
   }, [isInView, mainControls]);
 
   return (
-    <section id="documentation" className="py-10 px-5  lg:py-[120px] lg:px-14 xl:px-[100px] mb-10 lg:mb-[86px]">
+    <section id="documentation" className="wrap py-16 px-5 lg:pt-[40px] lg:pb-[100px] lg:px-14 xl:px-[100px]">
       <div
         ref={ref}
         className="flex flex-col justify-center lg:justify-between lg:items-center  lg:flex-row gap-10  xl:gap-[125px]"
@@ -89,11 +89,13 @@ const Documentation = () => {
             </Mark>
           </div>
         </div>
-        <img
-          src="images/apiImg.svg"
-          alt=""
-          className="w-full max-w-[500px] px-3 py-3 md:px-6 md:pt-6 bg-[#f1f1f1] rounded rounded-t-[32px]"
-        />
+        <div className="w-full max-w-[500px] lg:max-w-[540px] p-3 md:p-6 bg-[#f1f1f1] rounded-2xl md:rounded-[32px] shrink-0">
+          <img
+            src="images/apiImg.svg"
+            alt="Code sample calling the Pocketti payments API"
+            className="w-full h-auto rounded-lg [mask-image:linear-gradient(to_bottom,black_85%,transparent)]"
+          />
+        </div>
       </div>
     </section>
   );

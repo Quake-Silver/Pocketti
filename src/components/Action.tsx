@@ -1,6 +1,6 @@
 const Action = () => {
   return (
-    <section id="download" className="px-5 py-10 lg:px-14 lg:py-[100px] xl:p-[100px]">
+    <section id="download" className="wrap px-5 pb-16 lg:px-14 lg:pb-[100px] xl:px-[100px]">
       <div className="bg-actionBg bg-center bg-cover rounded-2xl md:rounded-[32px] px-5 py-10 md:px-10 md: xl:py-[85px] xl:px-[182px]">
         <div className="flexCenter flex-col gap-5 md:gap-[50px]">
           <div className="flexCenter flex-col gap-10">
@@ -37,16 +37,16 @@ const Action = () => {
               </button>
             </form>
           </div>
-          <div className="flexCenter flex-row md:flex-row w-full lg:w-[876px] border-t border-[#EDEDED1F] pt-8 gap-5 md:gap-[100px]">
+          <div className="flexCenter flex-row md:flex-row w-full lg:w-[876px] border-t border-[#EDEDED1F] pt-8 gap-5 md:gap-10">
             <h2 className="text-white font-bold text-[20px] leading-[30px] tracking-[-1%] whitespace-nowrap">
               Get Pocketti
             </h2>
             <div className="flexCenter gap-4 md:gap-8">
-              <div className="p-[5px] md:p-[10px] rounded-[10px] cursor-pointer bg-[#FFAA85] flexCenter">
-                <img src="icons/wallet.svg" alt="" />
+              <div className="p-[5px] md:p-[10px] rounded-[10px] cursor-pointer bg-[#FFAA85] flexCenter" title="Open Pocketti">
+                <img src="icons/wallet.svg" alt="Open Pocketti" />
               </div>
               <div className="p-[5px] md:p-[10px] rounded-[10px] cursor-pointer bg-[#FFAA85] flexCenter">
-                <img src="icons/action-qr-code.svg" alt="" />
+                <img src="icons/action-qr-code.svg" alt="Scan QR code to download" />
               </div>
 
             </div>

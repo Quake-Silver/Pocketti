@@ -88,7 +88,16 @@ body {
     @apply motion-translate-x-in-[0%] motion-translate-y-in-[163%] motion-opacity-in-[0%] motion-duration-[0.00s] motion-duration-[0.70s]/translate motion-delay-[0.80s]/translate motion-duration-[0.58s]/opacity motion-delay-[0.92s]/opacity;
   }
 
+  /* Caps content width so wide monitors don't stretch sections edge to edge */
+  .wrap {
+    @apply w-full max-w-[1440px] mx-auto;
+  }
+
+  .inner {
+    @apply w-full max-w-[1240px] mx-auto;
+  }
+
   .reason-box {
-    @apply bg-white border border-strokebd rounded md:rounded-[8px] w-full h-full p-3 md:p-6 flexStart gap-6 flex-col;
+    @apply bg-white border border-strokebd rounded md:rounded-[8px] w-full h-full p-4 md:p-6 flex flex-col items-start justify-between gap-6;
   }
 }

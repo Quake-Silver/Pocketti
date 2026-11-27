@@ -36,7 +36,7 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      className="relative z-50 bg-white px-5 lg:px-14 xl:px-20 py-5 flexBetween"
+      className="wrap relative z-50 bg-white px-5 lg:px-14 xl:px-[100px] py-5 flexBetween"
       variants={navVariants}
       initial="hidden"
       animate="visible"

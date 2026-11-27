@@ -21,14 +21,13 @@ const Reason = () => {
   }, [isInView, mainControls]);
 
   return (
-    <div className="relative">
-      <div className="md:bg-reasonbgLine bg-cover center w-full h-[650px] absolute z-10 top-[23.5%]"></div>
+    <div className="relative overflow-x-clip">
       <section
         id="features"
         ref={ref}
         className="py-20 px-5 md:py-[115px] lg:px-14 xl:px-[100px] bg-[#FAFAFA]"
       >
-        <div className="flexStart gap-[47px] relative z-20 flex-col">
+        <div className="inner flexStart gap-[47px] relative z-20 flex-col">
           <div className="flex w-full relative overflow-hidden">
             <div className="flexStart gap-4 overflow-hidden flex-col max-w-[505px]">
               <motion.div
@@ -78,7 +77,12 @@ const Reason = () => {
               </motion.p>
             </div>
           </div>
-          <div className="grid w-full grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-y-[31px]">
+          <div className="relative w-full">
+          <div
+            aria-hidden="true"
+            className="hidden md:block md:bg-reasonbgLine bg-cover bg-center absolute left-1/2 -translate-x-1/2 w-screen h-[650px] -top-8 z-0"
+          ></div>
+          <div className="relative z-10 grid w-full grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-y-[31px]">
             <div className="reason-box md:col-span-2">
               <div className=" w-[90%] md:max-w-[484px]">
                 <h2 className="para18 lg:para24 text-black mb-2">
@@ -90,13 +94,13 @@ const Reason = () => {
                   secure.
                 </p>
               </div>
-              <div>
-                <img src="images/global.svg" alt="global img" />
+              <div className="w-full">
+                <img src="images/global.svg" alt="Map of people sending money across countries" className="w-full h-auto" />
               </div>
             </div>
             <div className="reason-box">
-              <div>
-                <img src="images/notification.svg" alt="notification img" />
+              <div className="w-full">
+                <img src="images/notification.svg" alt="Subscription renewal notifications" className="w-full h-auto" />
               </div>
               <div className="w-full md:max-w-[377px]">
                 <h2 className="para18 lg:para24 text-black mb-2">
@@ -156,10 +160,11 @@ const Reason = () => {
                   user-friendly platform.
                 </p>
               </div>
-              <div>
-                <img src="images/chart.svg" alt="chart img" />
+              <div className="w-full">
+                <img src="images/chart.svg" alt="Spending chart" className="w-full h-auto" />
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>

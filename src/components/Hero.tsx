@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 
 const Hero = () => {
   return (
-    <section id="top" className="bg-herobgLine bg-white mb-4 lg:mb-16 bg-cover bg-center">
-      <div className="flex justify-between items-start lg:items-center flex-col lg:flex-row gap-y-10 px-5 py-20 lg:px-14 xl:px-[100px] xl:py-[120px]">
+    <section id="top" className="bg-herobgLine bg-white bg-cover bg-center">
+      <div className="wrap flex justify-between items-start lg:items-center flex-col lg:flex-row gap-y-10 lg:gap-x-10 px-5 py-20 lg:px-14 xl:px-[100px] xl:pt-[100px] xl:pb-[120px]">
         <div className="flexStart flex-col gap-8">
           <div className="flexStart flex-col gap-4 w-full lg:max-w-[600px]">
             <BoxReveal boxColor={"#301A11"} duration={1.5}>

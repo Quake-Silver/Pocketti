@@ -110,7 +110,7 @@ const ReviewCard = ({
 
 export function MarqueeDemo() {
   return (
-    <div className="relative flex h-[500px] w-full flex-col gap-[50px] items-center justify-center overflow-hidden">
+    <div className="relative flex w-full flex-col gap-6 md:gap-8 items-center justify-center overflow-hidden py-4">
       <Marquee pauseOnHover className="[--duration:29s]">
         {firstRow.map((review) => (
           <ReviewCard key={review.name} {...review} />
@@ -126,8 +126,8 @@ export function MarqueeDemo() {
           <ReviewCard key={review.name} {...review} />
         ))}
       </Marquee>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-[10%] bg-gradient-to-r from-white dark:from-background"></div>
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-[10%] bg-gradient-to-l from-white dark:from-background"></div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-[10%] bg-gradient-to-r from-[#fafafa]"></div>
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-[10%] bg-gradient-to-l from-[#fafafa]"></div>
     </div>
   );
 }
