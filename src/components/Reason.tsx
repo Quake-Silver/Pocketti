@@ -57,7 +57,7 @@ const Reason = () => {
                   ease: [0.16, 1, 0.3, 1],
                   delay: 0.08,
                 }}
-                className=" text-3xl md:text-[40px] font-medium md:leading-[48px] md:tracking-[-1%] text-black"
+                className="text-3xl md:text-[40px] font-medium md:leading-[48px] md:tracking-[-0.01em] text-black"
               >
                 Manage all your financial services within a single app
               </motion.h2>

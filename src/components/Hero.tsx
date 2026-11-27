@@ -8,7 +8,7 @@ const Hero = () => {
         <div className="flexStart flex-col gap-8">
           <div className="flexStart flex-col gap-4 w-full lg:max-w-[600px]">
             <BoxReveal boxColor={"#301A11"} duration={1.5}>
-              <h1 className="text-4xl lg:text-6xl xl:text-[64px] text-black font-bold max-w-[505px] xl:max-w-full lg:leading-[60px] xl:leading-[76.8px]">
+              <h1 className="text-4xl lg:text-6xl xl:text-[64px] text-black font-bold md:tracking-[-0.01em] max-w-[505px] xl:max-w-full lg:leading-[60px] xl:leading-[76.8px]">
                 Simplify digital payments and send money effortlessly
               </h1>
             </BoxReveal>
