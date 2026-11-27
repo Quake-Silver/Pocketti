@@ -63,7 +63,7 @@ const MoreReason = () => {
               className="flexCenter"
             >
               <p className="text-base font-normal text-primary">
-                More reasons to use Poketti
+                More reasons to use Pocketti
               </p>
               <img src="icons/smile.svg" alt="" />
             </motion.div>

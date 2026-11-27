@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const Hero = () => {
   return (
-    <section className="bg-herobgLine bg-white mb-4 lg:mb-16 bg-cover bg-center">
+    <section id="top" className="bg-herobgLine bg-white mb-4 lg:mb-16 bg-cover bg-center">
       <div className="flex justify-between items-start lg:items-center flex-col lg:flex-row gap-y-10 px-5 py-20 lg:px-14 xl:px-[100px] xl:py-[120px]">
         <div className="flexStart flex-col gap-8">
           <div className="flexStart flex-col gap-4 w-full lg:max-w-[600px]">
@@ -21,20 +21,23 @@ const Hero = () => {
             </BoxReveal>
           </div>
           <BoxReveal boxColor={"#301A11"} duration={1.5}>
-            <div className="flexCenter py-3 px-4 gap-4 bg-[#FFECE7] border border-stroke rounded md:rounded-2xl">
+            <div className="flex items-center py-3 px-4 gap-4 bg-[#FFECE7] border border-stroke rounded-xl md:rounded-2xl">
               <motion.img
                 whileHover={{ scale: 1.8 }}
                 src="icons/hero-qr.svg"
-                alt="qr-code"
-                className="p-[5px] border border-white bg-[#FFAA85] rounded"
+                alt="QR code to download Pocketti"
+                className="hidden md:block p-[5px] border border-white bg-[#FFAA85] rounded"
               />
-              <div className="flexCenter flex-col gap-2">
+              <div className="flex items-start md:items-center flex-col gap-2">
                 <p className="para md:para18 text-grey">
-                  Scan to Download Pocketti App
+                  <span className="md:hidden">Download the Pocketti app</span>
+                  <span className="hidden md:inline">
+                    Scan to Download Pocketti App
+                  </span>
                 </p>
-                <div className="md:flexCenter hidden gap-3">
-                  <img src="icons/play-store.svg" alt="" />
-                  <img src="icons/apple-store.svg" alt="" />
+                <div className="flex flex-wrap gap-3">
+                  <img src="icons/play-store.svg" alt="Get it on Google Play" />
+                  <img src="icons/apple-store.svg" alt="Download on the App Store" />
                 </div>
               </div>
             </div>
@@ -96,7 +99,7 @@ const Alert = ({ name, className }: AlertProps) => {
       initial="hidden"
       animate="visible"
       // animate="animateOne"
-      className={`lg:flexCenter gap-2 absolute ${className} hidden py-2 px-4 bg-white border cursor-pointer border-[#DDDDDDDD] rounded-[8px]`}
+      className={`xl:flexCenter gap-2 absolute ${className} hidden py-2 px-4 bg-white border cursor-pointer border-[#DDDDDDDD] rounded-[8px]`}
     >
       <img src="icons/check-circle.svg" alt="" />
       <div className="flexStart flex-col w-[150px]">

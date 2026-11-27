@@ -24,18 +24,18 @@ const Footer = () => {
         <div className="flex w-full justify-between lg:items-center items-start gap-4 lg:gap-0 flex-col lg:flex-row">
           <img src="icons/webLogo.svg" alt="logo" />
           <div className=" flex justify-center items-start gap-4 md:gap-0 flex-col md:flexBetween md:flex-row w-full lg:flexCenter  lg:gap-[120px]">
-            <ul className="flexCenter gap-4 lg:gap-8">
+            <ul className="flex flex-wrap items-center gap-4 lg:gap-8">
               <li className="font-aeonik font-medium text-base text-[#5e6c84]">
-                <a href="">Documentations</a>
+                <a href="#documentation">Documentation</a>
               </li>
               <li className="font-aeonik font-medium text-base text-[#5e6c84]">
-                <a href="">Features</a>
+                <a href="#features">Features</a>
               </li>
               <li className="font-aeonik font-medium text-base text-[#5e6c84]">
-                <a href="">Support</a>
+                <a href="#faq">Support</a>
               </li>
             </ul>
-            <div className="flexCenter gap-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {socials.map((social, index) => (
                 <div key={index} className="flexCenter gap-1">
                   <img src="icons/star.svg" alt={social.name} />
@@ -61,7 +61,7 @@ const Footer = () => {
             </div>
             <div className="bg-primary px-2 md:px-4 py-[6px] md:py-3 rounded-[8px] flexCenter gap-2">
               <img src="icons/round-apple.svg" alt="" />
-              <p className="para text-white">IOS</p>
+              <p className="para text-white">iOS</p>
             </div>
           </div>
         </div>

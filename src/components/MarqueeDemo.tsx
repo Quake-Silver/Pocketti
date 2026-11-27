@@ -3,72 +3,79 @@ import Marquee from "@/components/ui/marquee";
 
 const reviews = [
   {
-    name: "Theresa Webb",
-    body: "Pocketti has really helped me to multitask and safe better",
-    img: "avatars/avatar1.svg",
+    name: "Chiamaka Okafor",
+    body: "Pocketti has really helped me save better. My rent money finally stays put.",
+    color: "#EF8354",
   },
   {
-    name: "Ronald Richards",
-    body: "Great app design which is constantly improving. I love it!",
-    img: "avatars/avatar2.svg",
+    name: "Tunde Bakare",
+    body: "Great app design that keeps improving. I love it!",
+    color: "#301A11",
   },
   {
-    name: "Devon Lane",
-    body: "Pocketti has really helped me to multitask and safe better",
-    img: "avatars/avatar3.svg",
+    name: "Aisha Bello",
+    body: "Paying my DSTV and electricity bills now takes less than a minute.",
+    color: "#B1826F",
   },
   {
-    name: "Adelana Swav",
-    body: "makes me genuinely enjoy tracking my finances when it used to be purely a chore.",
-    img: "avatars/avatar4.svg",
+    name: "Emeka Nwosu",
+    body: "Makes me genuinely enjoy tracking my finances when it used to be a chore.",
+    color: "#FFAA85",
   },
   {
-    name: "Cody Fisher",
-    body: "Pocketti has really helped me to multitask and safe better",
-    img: "avatars/avatar5.svg",
+    name: "Funmilayo Adeyemi",
+    body: "I sent money to my sister in London in seconds. No stress at all.",
+    color: "#EF8354",
   },
   {
-    name: "Jacob Jones",
-    body: "Can't wait for the new updates, seeing what they add every update is so existing",
-    img: "avatars/avatar6.svg",
+    name: "Ibrahim Musa",
+    body: "Can't wait for the new updates. Every release adds something useful.",
+    color: "#301A11",
   },
   {
-    name: "Leslie Alexander",
-    body: "Pocketti has changed the way I bank and being exicted by my finance",
-    img: "avatars/avatar7.svg",
+    name: "Ngozi Eze",
+    body: "Pocketti has changed the way I bank. I'm actually excited about my finances.",
+    color: "#B1826F",
   },
   {
-    name: "Kathryn Murphy",
-    body: "Pocketti has really helped me to multitask and safe better",
-    img: "avatars/avatar8.svg",
+    name: "Segun Ogunleye",
+    body: "My customers pay me through my Pocketti link. No more sharing account numbers.",
+    color: "#FFAA85",
   },
   {
-    name: "Savannah Nguyeny",
-    body: "Love this app! It makes saving a breeze! Such a well designed app",
-    img: "avatars/avatar9.svg",
+    name: "Halima Abubakar",
+    body: "Love this app! It makes saving a breeze. Such a well-designed app.",
+    color: "#EF8354",
   },
   {
-    name: "Robert Fox",
-    body: "It's functional and aesthetic and gaining new features all the time.",
-    img: "avatars/avatar10.svg",
+    name: "Kelechi Obi",
+    body: "It's functional, beautiful, and gains new features all the time.",
+    color: "#301A11",
   },
   {
-    name: "Ralph Edwards",
-    body: "makes me genuinely enjoy tracking my finances",
-    img: "avatars/avatar11.svg",
+    name: "Yetunde Alabi",
+    body: "The spend tracker showed me exactly where my salary was going.",
+    color: "#B1826F",
   },
 ];
 
-const firstRow = reviews.slice(0, reviews.length / 2);
-const secondRow = reviews.slice(reviews.length / 2);
-const thirdRow = reviews.slice(1, reviews.length / 2);
+const firstRow = reviews.slice(0, 4);
+const secondRow = reviews.slice(4, 8);
+const thirdRow = reviews.slice(8);
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
 
 const ReviewCard = ({
-  img,
+  color,
   name,
   body,
 }: {
-  img: string;
+  color: string;
   name: string;
   body: string;
 }) => {
@@ -81,11 +88,13 @@ const ReviewCard = ({
       )}
     >
       <div className="flex flex-row items-center gap-2">
-        <img
-          className="rounded-full w-[30px] h-[30px] aspect-square object-cover"
-          alt=""
-          src={img}
-        />  
+<span
+          aria-hidden="true"
+          className="rounded-full w-[30px] h-[30px] shrink-0 flexCenter text-white text-xs font-medium"
+          style={{ backgroundColor: color }}
+        >
+          {initials(name)}
+        </span>
         <div className="flex flex-col">
           <figcaption className="text-base text-[#000000] font-medium dark:text-white">
             {name}

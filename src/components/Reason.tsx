@@ -24,6 +24,7 @@ const Reason = () => {
     <div className="relative">
       <div className="md:bg-reasonbgLine bg-cover center w-full h-[650px] absolute z-10 top-[23.5%]"></div>
       <section
+        id="features"
         ref={ref}
         className="py-20 px-5 md:py-[115px] lg:px-14 xl:px-[100px] bg-[#FAFAFA]"
       >
@@ -77,8 +78,8 @@ const Reason = () => {
               </motion.p>
             </div>
           </div>
-          <div className="grid grid-cols gap-x-0 md:gap-x-5 gap-y-8 md:gap-y-[31px]">
-            <div className="reason-box col-span md:col-span-2 row-start-1">
+          <div className="grid w-full grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-y-[31px]">
+            <div className="reason-box md:col-span-2">
               <div className=" w-[90%] md:max-w-[484px]">
                 <h2 className="para18 lg:para24 text-black mb-2">
                   Global Payment
@@ -93,7 +94,7 @@ const Reason = () => {
                 <img src="images/global.svg" alt="global img" />
               </div>
             </div>
-            <div className="reason-box row-start-2 lg:row-start-2 xl:row-start-1">
+            <div className="reason-box">
               <div>
                 <img src="images/notification.svg" alt="notification img" />
               </div>
@@ -107,16 +108,16 @@ const Reason = () => {
                 </p>
               </div>
             </div>
-            <div className="!bg-primary reason-box row-start-3 lg:row-start-2 xl:row-start-2">
-              <div className="flexCenter gap-5 md:gap-[47px] flex-col">
+            <div className="!bg-primary reason-box">
+              <div className="flexCenter gap-5 md:gap-[47px] flex-col w-full">
                 <div className="flexCenter gap-[14px] flex-col px-0  xl:px-6">
-                  <div className="bg-white border border-[#F0F0F0] rounded-[8px] px-2 md:px-4 pb-4">
+                  <div className="bg-white border border-[#F0F0F0] rounded-[8px] px-2 md:px-4 pb-4 max-w-full">
                     <h2 className="text-[14px] font-bold text-[#4F4F4F] pt-1 leading-6 tracking-[-1%]">
                       Payment link
                     </h2>
-                    <div className="flex justify-center items-center p-2 rounded-[4px] bg-[#FFF2ED] gap-4">
-                      <p className="text-[14px] text-clip overflow-hidden leading-[14px] max-w-[265px] tracking-[-1%] text-[#000000]">
-                        0x5AEDA56215b167893e80B4fE645BA6d5Bab767DE
+                    <div className="flex justify-between items-center p-2 rounded-[4px] bg-[#FFF2ED] gap-4 min-w-0">
+                      <p className="text-[14px] truncate min-w-0 leading-[18px] max-w-[265px] tracking-[-1%] text-[#000000]">
+                        pay.pocketti.com/tolu-adeyemi
                       </p>
                       <img
                         src="icons/copy_icon.svg"
@@ -128,23 +129,22 @@ const Reason = () => {
                   <div className="flexCenter flex-col">
                     <img src="icons/qrcode_2.svg" alt="" className="p-[15px]" />
                     <p className="text-xs font-bold text-[#FFFFFFAB]">
-                      Scan the Qr code to pay
+                      Scan the QR code to pay
                     </p>
                   </div>
                 </div>
                 <div className="w-full md:max-w-[398px]">
                   <h2 className="para18 lg:para24 text-white mb-2">
-                    Spend Tracking
+                    Payment Links
                   </h2>
                   <p className="text-sm md:para text-white max-w[500px] mb:max-w-full">
-                    Say goodbye to waiting periods and delays as you
-                    effortlessly transfer funds to friends, family, or vendors
-                    quickly in real-time.
+                    Share your Pocketti link or QR code and get paid by friends,
+                    family, or customers instantly, no account number needed.
                   </p>
                 </div>
               </div>
             </div>
-            <div className="reason-box col-span-2 row-start-4 lg:row-start-3 xl:row-start-2">
+            <div className="reason-box md:col-span-2">
               <div className="w-full md:max-w-[726px]">
                 <h2 className="para18 lg:para24 text-black mb-2">
                   Spend Tracking

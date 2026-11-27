@@ -29,7 +29,7 @@ const InfoChat = () => {
             initial="hidden"
             animate={mainControls}
             transition={{ duration: 1.5, delay: 0.3 }}
-            className="italic font-light text-grey text-xl md:text-[64px] w-full md:max-w-[1100px] md:leading-[96px] md:tracking-[-2%]"
+            className="italic font-light text-grey text-xl md:text-5xl lg:text-[64px] w-full md:max-w-[1100px] md:leading-[1.35] lg:leading-[96px] md:tracking-[-2%] text-balance"
           >
             “I need a banking app that can support and handle all my needs
             seamlessly”
@@ -42,7 +42,7 @@ const InfoChat = () => {
             initial="hidden"
             animate={mainControls}
             transition={{ duration: 1.5, delay: 1.5 }}
-            className="italic font-light text-black text-2xl md:text-[64px] md:max-w-[1135px] md:leading-[96px] md:tracking-[-2%]"
+            className="italic font-light text-black text-2xl md:text-5xl lg:text-[64px] md:max-w-[1135px] md:leading-[1.35] lg:leading-[96px] md:tracking-[-2%] text-balance"
           >
             “Worry no more, we&apos;ve got you!”
           </motion.p>

@@ -22,7 +22,7 @@ const Documentation = () => {
   }, [isInView, mainControls]);
 
   return (
-    <section className="py-10 px-5  lg:py-[120px] lg:px-14 xl:px-[100px] mb-10 lg:mb-[86px]">
+    <section id="documentation" className="py-10 px-5  lg:py-[120px] lg:px-14 xl:px-[100px] mb-10 lg:mb-[86px]">
       <div
         ref={ref}
         className="flex flex-col justify-center lg:justify-between lg:items-center  lg:flex-row gap-10  xl:gap-[125px]"
@@ -78,21 +78,21 @@ const Documentation = () => {
               <Button text="See documentations" />
             </motion.div>
           </div>
-          <div className="flex flex-col md:flex-row gap-2">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
             <Mark>
               <EachMark text="Register users in seconds" />
               <EachMark text="Collect authorization via SDK" />
             </Mark>
             <Mark>
-              <EachMark text="Register users in seconds" />
-              <EachMark text="Collect authorization via SDK" />
+              <EachMark text="Accept payments with one API call" />
+              <EachMark text="Get real-time webhook updates" />
             </Mark>
           </div>
         </div>
         <img
           src="images/apiImg.svg"
           alt=""
-          className="w-[500px] px-3 py-3 md:px-6 md:pt-6 bg-[#f1f1f1] rounded rounded-t-[32px]"
+          className="w-full max-w-[500px] px-3 py-3 md:px-6 md:pt-6 bg-[#f1f1f1] rounded rounded-t-[32px]"
         />
       </div>
     </section>
@@ -108,7 +108,7 @@ const Mark = ({ children }: { children: React.ReactNode }) => {
 const EachMark = ({ text }: { text: string }) => {
   return (
     <div className="flex gap-2">
-      <img src="icons/tick-circle.svg" alt="" />
+      <img src="icons/tick-circle.svg" alt="" className="w-5 h-5 shrink-0 mt-[2px]" />
       <p className="text-sm md:para text-grey">{text}</p>
     </div>
   );
