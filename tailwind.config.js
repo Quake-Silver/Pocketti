@@ -33,6 +33,21 @@ export default {
         aeonik: 'aeonik'
       },
       keyframes: {
+        // Slow, wandering paths for the CTA glow blobs (transform only = GPU-cheap)
+        "blob-a": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "33%": { transform: "translate(35%, 25%) scale(1.15)" },
+          "66%": { transform: "translate(-15%, 45%) scale(0.9)" },
+        },
+        "blob-b": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "30%": { transform: "translate(-40%, -20%) scale(0.9)" },
+          "70%": { transform: "translate(-10%, -45%) scale(1.2)" },
+        },
+        "blob-c": {
+          "0%, 100%": { transform: "translate(-50%, -50%) scale(1)" },
+          "50%": { transform: "translate(-20%, -70%) scale(1.25)" },
+        },
         marquee: {
           from: {
             transform: 'translateX(0)'
@@ -51,6 +66,9 @@ export default {
         }
       },
       animation: {
+        "blob-a": "blob-a 22s ease-in-out infinite",
+        "blob-b": "blob-b 27s ease-in-out infinite",
+        "blob-c": "blob-c 19s ease-in-out infinite",
         marquee: 'marquee var(--duration) infinite linear',
         'marquee-vertical': 'marquee-vertical var(--duration) linear infinite'
       }

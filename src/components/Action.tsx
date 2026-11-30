@@ -1,7 +1,13 @@
 const Action = () => {
   return (
     <section id="download" className="wrap px-5 pb-16 lg:px-14 lg:pb-[100px] xl:px-[100px]">
-      <div className="bg-actionBg bg-center bg-cover rounded-2xl md:rounded-[32px] px-5 py-10 md:px-10 md: xl:py-[85px] xl:px-[182px]">
+      <div className="relative isolate overflow-hidden bg-actionBg bg-center bg-cover rounded-2xl md:rounded-[32px] px-5 py-10 md:px-10 xl:py-[85px] xl:px-[182px]">
+        {/* Soft orange glows drifting behind the content */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <span className="absolute -top-[30%] -left-[15%] w-[70%] md:w-[55%] aspect-square rounded-full mix-blend-screen opacity-70 bg-[radial-gradient(circle,rgba(255,170,133,0.55)_0%,rgba(255,170,133,0)_65%)] animate-blob-a will-change-transform"></span>
+          <span className="absolute -bottom-[35%] -right-[15%] w-[75%] md:w-[60%] aspect-square rounded-full mix-blend-screen opacity-60 bg-[radial-gradient(circle,rgba(239,131,84,0.6)_0%,rgba(239,131,84,0)_65%)] animate-blob-b will-change-transform"></span>
+          <span className="absolute top-1/2 left-1/2 w-[55%] md:w-[40%] aspect-square rounded-full mix-blend-screen opacity-50 bg-[radial-gradient(circle,rgba(255,196,160,0.45)_0%,rgba(255,196,160,0)_65%)] animate-blob-c will-change-transform"></span>
+        </div>
         <div className="flexCenter flex-col gap-5 md:gap-[50px]">
           <div className="flexCenter flex-col gap-10">
             <div className="flexCenter flex-col gap-4">
